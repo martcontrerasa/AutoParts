@@ -133,3 +133,12 @@ class ClienteDistribuidorTests(TestCase):
 
         self.assertEqual(cliente.tipo, "cliente")
         self.assertTrue(cliente.activo)
+
+
+from django.test import TestCase as DjangoTestCase
+
+
+class PaginaInicioTests(DjangoTestCase):
+    def test_pagina_inicio_responde_200(self):
+        respuesta = self.client.get("/")
+        self.assertEqual(respuesta.status_code, 200)
